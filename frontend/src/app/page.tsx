@@ -211,9 +211,6 @@ function Hero() {
           <div className="hidden sm:block absolute -top-4 right-0 lg:-right-4">
             <HeroCalloutChip accent label="Churn score 94 - flagged across 3 complaints" />
           </div>
-          <div className="hidden sm:block absolute bottom-14 left-0 lg:-left-4">
-            <HeroCalloutChip label="Assigned: Agent Yemi - SLA 4h remaining" />
-          </div>
           <div className="hidden sm:block absolute -bottom-4 right-6">
             <HeroCalloutChip label="ML: likely to churn in 48h without contact" />
           </div>
@@ -487,28 +484,6 @@ function AnimatedMetricDark({ render, label, trigger, delay = 0, divider = true 
   );
 }
 
-/* ─── Testimonial ────────────────────────────────────────────── */
-
-function Testimonial() {
-  return (
-    <section className="bg-[#0A0A0A] px-4 sm:px-6 lg:px-20 py-14 lg:py-20">
-      <div className="max-w-[640px] mx-auto text-center">
-        <p className="text-[#FACC15] font-mono text-4xl mb-4 leading-none">&ldquo;</p>
-        <blockquote className="text-xl sm:text-[22px] text-[#FAFAFA] leading-relaxed">
-          ORCA changed how our retention team operates. We used to find out a customer churned
-          from the NCC report. <span className="text-[#FACC15]">Now we find out before they decide.</span>
-        </blockquote>
-        <p className="text-sm font-medium text-[#A3A3A3] mt-6">
-          Head of Customer Experience — [Operator Name]
-        </p>
-        <div className="w-20 h-6 bg-[#141414] border border-[#262626] rounded mx-auto mt-4 flex items-center justify-center">
-          <span className="font-mono text-[11px] text-[#525252]">LOGO</span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ─── Final CTA ──────────────────────────────────────────────── */
 
 function FinalCTA() {
@@ -592,7 +567,6 @@ export default function LandingPage() {
       <HowItWorks />
       <Features />
       <MetricsStrip />
-      <Testimonial />
       <FinalCTA />
       <Footer />
     </main>
