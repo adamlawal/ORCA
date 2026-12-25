@@ -1,3 +1,4 @@
+import logging
 from typing import Optional
 from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 from fastapi.responses import Response
@@ -53,7 +54,8 @@ async def chat_endpoint(
         return response
     except Exception as e:
         print(f"Chat endpoint error: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        logging.getLogger(__name__).exception("Something went wrong. Please try again.")
+        raise HTTPException(status_code=500, detail="Something went wrong. Please try again.")
 
 @router.post("/tts")
 async def tts_endpoint(req: TTSRequest):
@@ -66,7 +68,8 @@ async def tts_endpoint(req: TTSRequest):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Spitch TTS error: {str(e)}")
+        logging.getLogger(__name__).exception("Spitch TTS error")
+        raise HTTPException(status_code=500, detail="Spitch TTS error")
 
 @router.get("/queue")
 async def get_queue():
