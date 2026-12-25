@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import ImagePlaceholder from '@/components/ImagePlaceholder';
+import ProductPreview from '@/components/ProductPreview';
 import {
   RiPhoneLine,
   RiUserUnfollowLine,
@@ -192,7 +192,7 @@ function Hero() {
           </div>
 
           <div className="mt-10">
-            <p className="text-xs text-[#737373] mb-3 uppercase tracking-[0.1em]">Trusted by retention teams at</p>
+            <p className="text-xs text-[#737373] mb-3 uppercase tracking-[0.1em]">Designed for operators like</p>
             <div className="flex flex-wrap gap-5 items-center">
               {['MTN', 'AIRTEL', 'GLO', '9MOBILE'].map((op) => (
                 <span key={op} className="font-mono text-sm font-medium text-[#737373] tracking-[0.08em] hover:text-[#FACC15] transition-colors">
@@ -205,13 +205,7 @@ function Hero() {
 
         <div className="relative mt-4 lg:mt-0">
           <div className="rounded-xl border border-[#262626] bg-[#141414] shadow-[0_24px_64px_rgba(0,0,0,0.6),0_0_0_1px_rgba(250,204,21,0.08)] overflow-hidden">
-            <ImagePlaceholder
-              imageNumber={1}
-              description="Agent dashboard - queue with subscriber profile panel"
-              width="100%"
-              height="300px"
-              dark
-            />
+            <ProductPreview kind="queue" className="min-h-[300px]" />
           </div>
 
           <div className="hidden sm:block absolute -top-4 right-0 lg:-right-4">
@@ -310,13 +304,7 @@ function HowItWorks() {
         </h2>
 
         <div className="max-w-[800px] mx-auto mb-12 rounded-xl border border-[#262626] bg-[#141414] overflow-hidden">
-          <ImagePlaceholder
-            imageNumber={2}
-            description="ORCA data flow: voice + X input, intelligence layer, three outputs"
-            width="100%"
-            height="180px"
-            dark
-          />
+          <ProductPreview kind="flow" className="min-h-[180px]" />
         </div>
 
         <div className="max-w-[640px] mx-auto flex flex-col gap-4 mb-12">
@@ -354,14 +342,14 @@ function HowItWorks() {
 
 /* ─── Feature Modules ────────────────────────────────────────── */
 
-function FeatureCard({ icon, title, body, imageNumber, imageDescription }: {
+function FeatureCard({ icon, title, body, preview }: {
   icon: React.ReactNode; title: string; body: string;
-  imageNumber: number; imageDescription: string;
+  preview: React.ComponentProps<typeof ProductPreview>['kind'];
 }) {
   return (
     <div className="group bg-[#141414] border border-[#262626] rounded-2xl p-6 lg:p-8 transition-all duration-200 hover:border-[#FACC15]/50 hover:shadow-[0_0_40px_-15px_rgba(250,204,21,0.4)]">
       <div className="rounded-lg overflow-hidden border border-[#262626]">
-        <ImagePlaceholder imageNumber={imageNumber} description={imageDescription} width="100%" height="180px" dark />
+        <ProductPreview kind={preview} className="min-h-[190px]" />
       </div>
       <div className="mt-6 mb-3 text-[#FACC15]">{icon}</div>
       <h3 className="text-xl font-semibold text-[#FAFAFA]">{title}</h3>
@@ -381,16 +369,16 @@ function Features() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <FeatureCard icon={<RiPhoneLine size={32} />} title="Voice AI Agent"
             body="Handles calls in English, Yoruba, and Hausa. Retrieves CDR and billing context before the first word is spoken. Resolves or escalates with a full brief."
-            imageNumber={3} imageDescription="Voice AI transcription and analysis interface" />
+            preview="voice" />
           <FeatureCard icon={<FaFacebook size={32} />} title="Multi-Platform Intelligence"
             body="Monitors Facebook, Instagram, X, and Reddit in real time. Facebook alone reaches 47M Nigerians — 6× the X audience. Every complaint, every platform, one queue."
-            imageNumber={4} imageDescription="Live multi-platform complaint monitoring stream" />
+            preview="social" />
           <FeatureCard icon={<RiUserUnfollowLine size={32} />} title="Churn Risk Engine"
             body="Every interaction builds a real-time churn score. HIGH and CRITICAL subscribers are surfaced to agents with personalised retention offers - before they port."
-            imageNumber={5} imageDescription="Nigeria region churn risk heatmap" />
+            preview="churn" />
           <FeatureCard icon={<RiDashboard3Line size={32} />} title="Human-in-the-Loop"
             body="One queue. Voice and X escalations sorted by urgency. Agents see the full context before they open their mouth or type a word."
-            imageNumber={1} imageDescription="Agent dashboard with queue and subscriber profile" />
+            preview="queue" />
         </div>
       </div>
     </section>
@@ -465,7 +453,7 @@ function MetricsStrip() {
         className="relative text-[13px] text-center mt-8 text-[rgba(10,10,10,0.6)] uppercase tracking-[0.1em] font-medium"
         style={{ opacity: triggered ? 1 : 0, transition: 'opacity 600ms ease-out 500ms' }}
       >
-        Numbers from operator pilots.
+        Targets, not measured results.
       </p>
     </section>
   );
